@@ -1,0 +1,164 @@
+{
+  "i18n.application.title": "Prezius",
+  "i18n.application.organization.name": "Office fédéral de l'informatique et de la télécommunication",
+  "i18n.application.processHeader.submit": "Transmettre la demande",
+  "i18n.navigation.preziusInfo": "Prezius Info",
+  "i18n.navigation.application": "Demandes",
+  "i18n.navigation.matchmaking": "Matchmaking",
+  "i18n.navigation.invoices": "Factures",
+  "i18n.navigation.reporting": "Reporting",
+  "i18n.navigation.orders": "Demandes",
+  "i18n.navigation.protocols": "Protocoles",
+  "i18n.navigation.audit": "Audit",
+  "ERROR": {
+    "TRANSPORT_COCKPIT_PERSISTENCE_ERROR": "Une erreur s'est produite dans la banque de données",
+    "TRANSPORT_COCKPIT_VALIDATION_ERROR": "Saisie non valide",
+    "ACCESS_FORBIDDEN": "Vous ne disposez pas des droits pour cette action"
+  },
+  "i18n.forbidden": {
+    "noAccess": "Pas d'accès",
+    "infos": "Informations relatives à l'enregistrement :",
+    "link": "https://www.bazg.admin.ch/bazg/fr/home/services/services-firmen/edelmetallkontrolle/prezius.html"
+  },
+  "i18n.prezius.input": {
+    "inputs": {
+      "title": "Inputs"
+    },
+    "position-input-list": {
+      "title": "Documents pour la position {{positionNumber}}"
+    },
+    "document-type": {
+      "MATERIAL_CERTIFICATE": {
+        "title": "Certificats matière"
+      },
+      "DRAWING": {
+        "title": "Plans et dessins techniques"
+      },
+      "ADDITIONAL_DOCUMENT": {
+        "title": "Documents complémentaires"
+      },
+      "COMPLAINT_PROTOCOL": {
+        "title": "Protocole de contestation"
+      },
+      "INVOICE": {
+        "title": "Facture"
+      },
+      "ADDITIONAL_INVOICE_DOCUMENTS": {
+        "title": "Documents de facture complémentaires"
+      },
+      "TEST_REPORT": {
+        "title": "Rapport d'analyse"
+      },
+      "ANALYSIS_PROTOCOL": {
+        "title": "Protocole d'analyse"
+      },
+      "APPLICATION_FORM": {
+        "title": "Formulaire de demande"
+      },
+      "PROOFS_APPLICATION_FORM": {
+        "title": "Pièces justificatives du formulaire de demande"
+      },
+      "EXTRACT_OF_COMMERCIAL_REGISTER": {
+        "title": "Extrait du registre du commerce"
+      },
+      "MARK_IMAGE": {
+        "title": "Poinçon de maître"
+      },
+      "PHYSICAL_MARK_IMAGE": {
+        "title": "Image physique de la marque"
+      },
+      "ADDITIONAL_REGISTRATION_DOCUMENTS": {
+        "title": "Documents d'enregistrement complémentaires"
+      },
+      "AUDIT_PROOF": {
+        "title": "Justificatifs audit"
+      },
+      "AUDIT_REPORT": {
+        "title": "Rapport"
+      }
+    },
+    "complaint-input-list": {
+      "title": "Documents de contestation pour la position {{positionNumber}}"
+    },
+    "analysis-series-input-list": {
+      "title": "Documents pour une série d'analyses {{positionNumber}}"
+    },
+    "invoice-input-list": {
+      "title": "Documents de facturation"
+    },
+    "registration-input-list": {
+      "title": "Documents d'enregistrement",
+      "backToApplication": "Retour à la demande"
+    },
+    "notifications": {
+      "file-upload-failed": "Impossible de charger le fichier",
+      "delete-not-allowed": "Vous ne disposez pas de l'autorisation requise pour supprimer ce fichier"
+    },
+    "allowed": {
+      "fileTypes": "Formats de fichier autorisés : {{allowedFileTypes}}"
+    },
+    "invalid": {
+      "fileType": "Ce type de fichier n'est pas pris en charge. Veuillez télécharger un fichier dans l'un des formats suivants : {{allowedFileTypes}}",
+      "fileName": "Le nom de fichier n'est pas valide. Il ne doit pas contenir de lettres avec accent ou l'un des caractères spéciaux suivants : \";\", \":\", \"<\", \">\", \"/\", \"\\\", \".\", \"*\", \"%\", \"$\""
+    },
+    "application-input-list": {
+      "title": "Documents",
+      "form-download": {
+        "text": "Veuillez télécharger le formulaire de demande, le remplir puis le mettre à nouveau à disposition ici. Tous les documents annexes requis dans le formulaire peuvent également être téléchargés ici.",
+        "linkLabel": "Télécharger le formulaire de demande"
+      },
+      "backToApplication": "Retour à la demande",
+      "businessId": "Numéro de demande",
+      "typeLabel": "Type",
+      "types": {
+        "RESPONSIBILITY_MARK": "Poinçon de maître",
+        "MELTERS_MARK": "Poinçon de fondeur",
+        "INDIVIDUAL_MELTERS_MARK": "Poinçon individuel de fondeur",
+        "ASSAYERS_MARK": "Poinçon d'essayeur",
+        "ASSAYER_LICENCE": "Autorisation d’exercer la profession d’essayeur du commerce",
+        "INDIVIDUAL_MELTERS_LICENCE": "Autorisation individuelle de fondeur",
+        "MELTERS_LICENCE": "Patente de fondeur",
+        "PURCHASE_LICENCE": "Patente d'acheteur",
+        "PURCHASE_REGISTRATION": "Enregistrement d'acheteur",
+        "ADDITIONAL_LICENCE_FOR_TRADING_IN_BANKING": "Autorisation supplémentaire en matière de négoce de métaux précieux bancaires",
+        "COLLECTIVE_RESPONSIBILITY_MARK": "Poinçon de maître collectif"
+      }
+    },
+    "registrationDetailType": {
+      "RESPONSIBILITY_MARK": "Poinçon de maître",
+      "MELTERS_MARK": "Poinçon de fondeur",
+      "ASSAYERS_MARK": "Poinçon d'essayeur",
+      "INDIVIDUAL_MELTERS_MARK": "Poinçon",
+      "COLLECTIVE_RESPONSIBILITY_MARK": "Poinçon de maître collectif"
+    },
+    "classification": {
+      "label": "Classification",
+      "intern": "Interne",
+      "extern": "Externe"
+    },
+    "audit-input-list": {
+      "title": "Documents d'audit",
+      "explanation": {
+        "greeting": "Bonjour",
+        "introduction": "Pour la réalisation de l'audit, le Bureau central a besoin de justificatifs. Vous trouverez dans le formulaire les informations nécessaires concernant les documents requis.",
+        "nextSteps": {
+          "title": "Suite de la procédure :",
+          "downloadForm": "Veuillez d'abord télécharger le formulaire.",
+          "collectDocuments": "Rassemblez ensuite tous les documents nécessaires.",
+          "fileNameHint": "Remarque : pour nommer les fichiers, veuillez vous référer aux indications du formulaire ci-dessus.",
+          "uploadDocuments": "Veuillez téléverser tous les justificatifs sur cette page.",
+          "returnToMainPage": "Retournez ensuite à la page principale pour transmettre les documents au Bureau central pour examen."
+        }
+      },
+      "form-download": {
+        "text": "Télécharger le formulaire :",
+        "linkLabel": {
+          "GWG": "LBA données",
+          "EMKG": "Questionnaire Inspection LCMP"
+        }
+      },
+      "backToAuditCase": "Retour à la page principale"
+    }
+  },
+  "i18n.application.version": "Version"
+}

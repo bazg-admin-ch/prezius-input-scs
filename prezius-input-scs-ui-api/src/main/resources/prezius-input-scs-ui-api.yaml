@@ -1,0 +1,358 @@
+openapi: 3.1.0
+info:
+  title: Input Service API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8086/prezius-input
+    description: Generated server url
+security:
+  - OIDC: [ ]
+tags:
+  - name: Files
+    description: The UI-API to upload, download and delete files
+  - name: GetFileApi
+    description: The UI-API to get a file
+  - name: Documents
+    description: The UI-API for documents
+  - name: FeatureFlags
+    description: The API for feature flags
+  - name: Service URL
+paths:
+  /ui-api/documents/{documentId}/files:
+    post:
+      tags:
+        - Files
+      summary: Upload a file for a document
+      operationId: uploadFile
+      parameters:
+        - name: documentId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                publishForBusinessPartner:
+                  type: boolean
+                  default: false
+              required:
+                - file
+      responses:
+        '200':
+          description: OK
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/UploadFileRestDto'
+  /ui-api/files/{fileId}:
+    get:
+      tags:
+        - Files
+      summary: Download a file by id
+      operationId: downloadFile
+      parameters:
+        - name: fileId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: string
+                format: binary
+    delete:
+      tags:
+        - Files
+      summary: Delete a file by id
+      operationId: deleteFile
+      parameters:
+        - name: fileId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+  /ui-api/document-data:
+    get:
+      tags:
+        - Documents
+      operationId: getDocuments
+      parameters:
+        - name: correlationId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/GetDocumentsResponseDto'
+  /ui-api/documents:
+    get:
+      tags:
+        - Documents
+      summary: Get a document by correlation id and document type
+      operationId: getDocument
+      parameters:
+        - name: correlationId
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: documentType
+          in: query
+          required: true
+          schema:
+            type: string
+            enum:
+              - INVOICE
+              - COST_SUMMARY
+              - HALLMARKING_IDENTIFICATION_DOCUMENT
+              - ANALYSIS_IDENTIFICATION_DOCUMENT
+              - CERTIFICATE_REPORT
+              - COMPLAINT_PROTOCOL
+              - IMAGE
+              - MATERIAL_CERTIFICATE
+              - DRAWING
+              - ADDITIONAL_DOCUMENT
+              - TEST_REPORT
+              - ANALYSIS_PROTOCOL
+              - EXTRACT_OF_COMMERCIAL_REGISTER
+              - PHYSICAL_MARK_IMAGE
+              - MARK_IMAGE
+              - ADDITIONAL_INVOICE_DOCUMENTS
+              - APPLICATION_FORM
+              - PROOFS_APPLICATION_FORM
+              - ADDITIONAL_REGISTRATION_DOCUMENTS
+      responses:
+        '200':
+          description: OK
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/GetDocumentResponseDto'
+  /api/configuration:
+    get:
+      tags:
+        - Configuration
+      operationId: getConfiguration
+      responses:
+        '200':
+          description: OK
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/ConfigurationDTO'
+  /ui-api/features:
+    get:
+      tags:
+        - FeatureFlags
+      summary: Returns the feature states.
+      description: Returns a map of feature flag names to their enabled/disabled state.
+      operationId: getFeatures
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeatureFlagsResponse'
+  /ui-api/service-urls:
+    get:
+      summary: Get URLs of related services
+      operationId: getServiceUrls
+      tags:
+        - Service URL
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceUrlsResponseDto'
+components:
+  securitySchemes:
+    OIDC:
+      type: openIdConnect
+      description: OAuth2-Authentication
+      openIdConnectUrl: http://localhost:8181/.well-known/openid-configuration
+  schemas:
+    UploadFileRestDto:
+      type: object
+      properties:
+        correlationId:
+          type: string
+        documentId:
+          type: string
+          format: uuid
+        fileId:
+          type: string
+          format: uuid
+        fileName:
+          type: string
+        fileSize:
+          type: integer
+          format: int64
+    FileCountResponseDto:
+      type: object
+      properties:
+        fileCount:
+          type: integer
+          format: int32
+    FileDto:
+      type: object
+      properties:
+        documentId:
+          type: string
+          format: uuid
+        fileId:
+          type: string
+          format: uuid
+        fileName:
+          type: string
+        fileSize:
+          type: integer
+          format: int64
+    GetDocumentsResponseDto:
+      type: object
+      properties:
+        documents:
+          type: array
+          items:
+            $ref: '#/components/schemas/GetDocumentResponseDto'
+    GetDocumentResponseDto:
+      type: object
+      properties:
+        documentId:
+          type: string
+          format: uuid
+        locked:
+          type: boolean
+        files:
+          type: array
+          items:
+            $ref: '#/components/schemas/FileDto'
+        documentType:
+          type: string
+          enum:
+            - INVOICE
+            - COST_SUMMARY
+            - HALLMARKING_IDENTIFICATION_DOCUMENT
+            - ANALYSIS_IDENTIFICATION_DOCUMENT
+            - CERTIFICATE_REPORT
+            - COMPLAINT_PROTOCOL
+            - IMAGE
+            - MATERIAL_CERTIFICATE
+            - DRAWING
+            - ADDITIONAL_DOCUMENT
+            - TEST_REPORT
+            - ANALYSIS_PROTOCOL
+            - EXTRACT_OF_COMMERCIAL_REGISTER
+            - PHYSICAL_MARK_IMAGE
+            - MARK_IMAGE
+            - ADDITIONAL_INVOICE_DOCUMENTS
+            - APPLICATION_FORM
+            - PROOFS_APPLICATION_FORM
+            - ADDITIONAL_REGISTRATION_DOCUMENTS
+            - AUDIT_PROOF
+            - AUDIT_REPORT
+    ConfigurationDTO:
+      type: object
+      properties:
+        authority:
+          type: string
+        applicationUrl:
+          type: string
+        clientId:
+          type: string
+        redirectUrl:
+          type: string
+        mockPams:
+          type: boolean
+        pamsEnvironment:
+          type: string
+        tokenAwarePatterns:
+          type: array
+          items:
+            type: string
+        documentUploadConfigurations:
+          $ref: '#/components/schemas/DocumentUploadConfigurationsDto'
+    DocumentUploadConfigurationsDto:
+      type: object
+      additionalProperties:
+        $ref: '#/components/schemas/DocumentUploadConfigurationDto'
+    DocumentUploadConfigurationDto:
+      type: object
+      properties:
+        allowedMimeTypes:
+          type: array
+          items:
+            type: string
+        allowedFileExtensions:
+          type: array
+          items:
+            type: string
+    FeatureFlagsResponse:
+      type: object
+      description: Map of feature flag names to their boolean enabled/disabled state
+      additionalProperties:
+        type: boolean
+      example:
+        featureA: true
+        featureB: false
+        experimentalFeature: true
+    ServiceUrlsResponseDto:
+      type: object
+      properties:
+        preziusOrderServiceBaseUrl:
+          type: string
+          example: "http://localhost:4200/prezius-order/"
+        preziusBillingServiceBaseUrl:
+          type: string
+          example: "http://localhost:4203/prezius-billing/"
+        preziusAnalysisServiceBaseUrl:
+          type: string
+          example: "http://localhost:4269/prezius-analysis/"
+        preziusApplicationServiceBaseUrl:
+          type: string
+          example: "http://localhost:4297/prezius-application/"
+        preziusRegisterServiceBaseUrl:
+          type: string
+          example: "http://localhost:4290/prezius-register/"
+        preziusMatchmakingServiceBaseUrl:
+          type: string
+          example: "http://localhost:4221/prezius-matchmaking/"
+        preziusReportingServiceBaseUrl:
+          type: string
+          example: "http://localhost:4206/prezius-reporting/"
+        preziusAuditServiceBaseUrl:
+          type: string
+          example: "http://localhost:4265/prezius-audit/"
+      required:
+        - preziusOrderServiceBaseUrl
+        - preziusBillingServiceBaseUrl
+        - preziusAnalysisServiceBaseUrl
+        - preziusApplicationServiceBaseUrl
+        - preziusRegisterServiceBaseUrl
+        - preziusMatchmakingServiceBaseUrl
+        - preziusReportingServiceBaseUrl
+        - preziusAuditServiceBaseUrl

@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE project [
+        <!ELEMENT project (modelVersion|parent|artifactId|name|packaging|properties|dependencies|build|reporting)*>
+        <!ATTLIST project
+                xmlns:xsi CDATA #REQUIRED
+                xmlns CDATA #REQUIRED
+                xsi:schemaLocation CDATA #REQUIRED>
+        <!ELEMENT modelVersion (#PCDATA)>
+        <!ELEMENT parent (groupId|artifactId|version)*>
+        <!ELEMENT groupId (#PCDATA)>
+        <!ELEMENT artifactId (#PCDATA)>
+        <!ELEMENT version (#PCDATA)>
+        <!ELEMENT name (#PCDATA)>
+        <!ELEMENT packaging (#PCDATA)>
+        <!ELEMENT properties (easy-random-core.version|prezius-common.version|org.mapstruct.version|lombok-mapstruct-binding.version|java.version|togglz-testing.version)*>
+        <!ELEMENT easy-random-core.version (#PCDATA)>
+        <!ELEMENT prezius-common.version (#PCDATA)>
+        <!ELEMENT org.mapstruct.version (#PCDATA)>
+        <!ELEMENT lombok-mapstruct-binding.version (#PCDATA)>
+        <!ELEMENT java.version (#PCDATA)>
+        <!ELEMENT togglz-testing.version (#PCDATA)>
+        <!ELEMENT dependencies (dependency)*>
+        <!ELEMENT dependency (groupId|artifactId|version|scope)*>
+        <!ELEMENT scope (#PCDATA)>
+        <!ELEMENT build (plugins)*>
+        <!ELEMENT plugins (plugin)*>
+        <!ELEMENT plugin (groupId|artifactId|executions|configuration|version|dependencies|reportSets)*>
+        <!ELEMENT executions (execution)*>
+        <!ELEMENT execution (phase|goals)*>
+        <!ELEMENT phase (#PCDATA)>
+        <!ELEMENT goals (goal)*>
+        <!ELEMENT goal (#PCDATA)>
+        <!ELEMENT configuration (certificateRepositoryUrl|includes|timeoutConstant|verbose|targetClasses|excludedClasses|targetTests|excludedTestClasses|features|parameters|annotationProcessorPaths)*>
+        <!ELEMENT certificateRepositoryUrl (#PCDATA)>
+        <!ELEMENT includes (include)*>
+        <!ELEMENT include (#PCDATA)>
+        <!ELEMENT timeoutConstant (#PCDATA)>
+        <!ELEMENT verbose (#PCDATA)>
+        <!ELEMENT targetClasses (param)*>
+        <!ELEMENT param (#PCDATA)>
+        <!ELEMENT excludedClasses (param)*>
+        <!ELEMENT targetTests (param)*>
+        <!ELEMENT excludedTestClasses (param)*>
+        <!ELEMENT features (feature)*>
+        <!ELEMENT feature (#PCDATA)>
+        <!ELEMENT parameters (#PCDATA)>
+        <!ELEMENT annotationProcessorPaths (path)*>
+        <!ELEMENT path (groupId|artifactId|version)*>
+        <!ELEMENT reporting (plugins)*>
+        <!ELEMENT reportSets (reportSet)*>
+        <!ELEMENT reportSet (reports)*>
+        <!ELEMENT reports (report)*>
+        <!ELEMENT report (#PCDATA)>
+        ]>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>ch.admin.bazg.prezius</groupId>
+        <artifactId>prezius-input-scs</artifactId>
+        <version>0.3.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>prezius-input-service</artifactId>
+    <name>${project.artifactId}</name>
+    <packaging>jar</packaging>
+
+    <properties>
+        <easy-random-core.version>4.3.0</easy-random-core.version>
+        <prezius-common.version>4.11.1</prezius-common.version>
+        <prezius-registration-created-event.version>1.3.0</prezius-registration-created-event.version>
+        <org.mapstruct.version>1.6.3</org.mapstruct.version>
+        <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
+        <java.version>25</java.version>
+        <togglz-testing.version>4.6.4</togglz-testing.version>
+        <testcontainers.version>1.21.4</testcontainers.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-open-api-publisher-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-db-schema-publisher-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-spring-boot-postgresql-aws-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-reaction-observer-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-spring-boot-config-aws-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-spring-boot-tls-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>ch.admin.bazg.prezius</groupId>
+            <artifactId>prezius-input-ui</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.prezius</groupId>
+            <artifactId>prezius-input-scs-ui-api</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.prezius</groupId>
+            <artifactId>prezius-common-core</artifactId>
+            <version>${prezius-common.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-spring-boot-security-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-spring-boot-monitoring-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-spring-boot-swagger-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-spring-boot-featureflag-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.uuid</groupId>
+            <artifactId>java-uuid-generator</artifactId>
+            <version>5.2.0</version>
+        </dependency>
+
+        <!-- messaging -->
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-messaging-infrastructure-kafka</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-messaging-outbox</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-messaging-idempotence</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-spring-boot-object-storage-starter</artifactId>
+        </dependency>
+
+        <!-- message types -->
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-file-uploaded-event</artifactId>
+            <version>1.7.5</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-batch-created-event</artifactId>
+            <version>1.3.1</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-batch-cancelled-event</artifactId>
+            <version>1.2.1</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-invoice-created-event</artifactId>
+            <version>1.7.1</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-billing-created-event</artifactId>
+            <version>1.6.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-file-deleted-event</artifactId>
+            <version>1.6.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-analysis-series-submitted-event</artifactId>
+            <version>1.1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-legacy-file-available-event</artifactId>
+            <version>1.0.1</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-application-submitted-event</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-application-ready-for-approval-event</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-application-created-event</artifactId>
+            <version>1.3.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-registration-created-event</artifactId>
+            <version>${prezius-registration-created-event.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-application-approved-event</artifactId>
+            <version>1.1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-application-accepted-event</artifactId>
+            <version>1.2.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-application-deleted-event</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-application-documents-rejected-event</artifactId>
+            <version>1.2.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-draft-application-required-documents-changed-event</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-audit-document-review-started-event</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-audit-case-closed-event</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-audit-case-canceled-event</artifactId>
+            <version>1.1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-audit-started-event</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bazg.messagetype.prezius</groupId>
+            <artifactId>prezius-audit-documents-requested-event</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+
+        <!-- persistence-->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- architecture test dependencies -->
+        <dependency>
+            <groupId>com.tngtech.archunit</groupId>
+            <artifactId>archunit-junit5</artifactId>
+            <version>1.5.1</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- mapping -->
+        <dependency>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct</artifactId>
+            <version>${org.mapstruct.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct-processor</artifactId>
+            <version>${org.mapstruct.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Testing -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-spring-boot-security-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers</artifactId>
+            <version>${testcontainers.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>${testcontainers.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${testcontainers.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>ch.admin.bit.jeap</groupId>
+            <artifactId>jeap-messaging-infrastructure-kafka-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>au.com.dius.pact.provider</groupId>
+            <artifactId>junit5</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>au.com.dius.pact.consumer</groupId>
+            <artifactId>junit5</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.jeasy</groupId>
+            <artifactId>easy-random-core</artifactId>
+            <version>${easy-random-core.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.togglz</groupId>
+            <artifactId>togglz-testing</artifactId>
+            <version>${togglz-testing.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.togglz</groupId>
+            <artifactId>togglz-junit</artifactId>
+            <version>${togglz-testing.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+    <build>
+        <plugins>
+
+            <plugin>
+                <groupId>au.com.dius.pact.provider</groupId>
+                <artifactId>maven</artifactId>
+                <executions>
+                    <execution>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>publish</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>ch.admin.bit.jeap</groupId>
+                <artifactId>truststore-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>build-truststores</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <certificateRepositoryUrl>https://github.com/BAZG-System/dazit-certificates</certificateRepositoryUrl>
+                    <includes>
+                        <include>cacerts/internal</include>
+                        <include>cacerts/public</include>
+                        <include>cacerts/aws</include>
+                    </includes>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <version>1.30.2</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.pitest</groupId>
+                        <artifactId>pitest-junit5-plugin</artifactId>
+                        <version>1.2.3</version>
+                    </dependency>
+                </dependencies>
+                <configuration>
+                    <!-- set the timeout for the framework to terminate stale tests -->
+                    <timeoutConstant>1000</timeoutConstant>
+                    <verbose>true</verbose>
+                    <!-- set the package where your targeted clases are located -->
+                    <targetClasses>
+                        <param>ch.admin.bazg.prezius.input.*</param>
+                    </targetClasses>
+                    <!-- Exclude all Pact tests -->
+                    <excludedClasses>
+                        <param>ch.admin.bazg.prezius.input.adapter.out.rest.charterainput.ProfileRegistry</param>
+                        <param>ch.admin.bazg.prezius.input.adapter.in.frontendconfig.configuration.ConfigurationRestController</param>
+                    </excludedClasses>
+                    <!-- set the package where your tests are located -->
+                    <targetTests>
+                        <param>ch.admin.bazg.prezius.input.*</param>
+                    </targetTests>
+                    <!-- Exclude all Pact tests -->
+                    <excludedTestClasses>
+                        <param>ch.admin.bazg.prezius.input.adapter.out.rest.charterainput.CharteraPactConsumerTest</param>
+                        <param>ch.admin.bazg.prezius.input.cdc.InputPactProviderTest</param>
+                    </excludedTestClasses>
+                    <features>
+                        <!-- enable running multiple threads -->
+                        <feature>+auto_threads</feature>
+                        <!-- Set the limit of mutations in a single class.
+                             Be careful with increasing this number. This will extend the executiontime a lot.
+                            -->
+                        <feature>+CLASSLIMIT(limit[8])</feature>
+                    </features>
+                </configuration>
+            </plugin>
+            <plugin>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <parameters>true</parameters>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok-mapstruct-binding</artifactId>
+                            <version>${lombok-mapstruct-binding.version}</version>
+                        </path>
+                        <path>
+                            <groupId>org.mapstruct</groupId>
+                            <artifactId>mapstruct-processor</artifactId>
+                            <version>${org.mapstruct.version}</version>
+                        </path>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                        <path>
+                            <groupId>ch.admin.bit.jeap</groupId>
+                            <artifactId>jeap-messaging-contract-annotations</artifactId>
+                            <version>${jeap-messaging.version}</version>
+                        </path>
+                        <path>
+                            <groupId>org.hibernate.orm</groupId>
+                            <artifactId>hibernate-jpamodelgen</artifactId>
+                            <version>${hibernate.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.6.1</version>
+                <configuration>
+                    <systemPropertyVariables>
+                        <org.apache.avro.SERIALIZABLE_PACKAGES>ch.admin</org.apache.avro.SERIALIZABLE_PACKAGES>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <!-- generates a readable html report of the mutation results -->
+    <reporting>
+        <plugins>
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <version>1.30.2</version>
+                <reportSets>
+                    <reportSet>
+                        <reports>
+                            <report>report</report>
+                        </reports>
+                    </reportSet>
+                </reportSets>
+            </plugin>
+        </plugins>
+    </reporting>
+</project>

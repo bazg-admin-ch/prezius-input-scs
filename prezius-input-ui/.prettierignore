@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+target
+.angular
+src/app/modules/openapi
+**/*.scss
+.gitignore
+.prettierignore

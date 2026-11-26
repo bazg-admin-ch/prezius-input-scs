@@ -1,0 +1,58 @@
+server:
+  port: 8081
+frontend:
+  applicationUrl: http://localhost:4202${server.servlet.context-path}
+  mockPams: true
+  pamsEnvironment: REF
+jeap:
+  reaction:
+    observer:
+      enabled: false
+  security:
+    oauth2:
+      resourceserver:
+        authorization-server:
+          issuer: "http://localhost:8181"
+          jwk-set-uri: "${jeap.security.oauth2.resourceserver.authorization-server.issuer}/.well-known/jwks.json"
+        system-name: "prezius"
+  s3:
+    client:
+      endpoint-url: 'localhost:4566'
+      access-key: 'test'
+      secret-key: 'secret'
+      tls: false
+      region: us-east-1
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: "jdbc:h2:mem:prezius_db"
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    show-sql: false
+    generate-ddl: false
+    properties:
+      hibernate:
+        default_schema: PUBLIC
+  flyway:
+    locations: classpath:db/migration/common
+adapter:
+  chartera-input:
+    base-url: "http://localhost:8888"
+  s3:
+    analysis-files:
+      bucket-name: prezius
+
+prezius-urls:
+  billing-service-root-url: http://localhost:4203/prezius-billing/
+  analysis-service-root-url: http://localhost:4269/prezius-analysis/
+  reporting-service-root-url: http://localhost:4206/prezius-reporting/
+  application-service-root-url: http://localhost:4297/prezius-application/
+  matchmaking-service-root-url: http://localhost:4221/prezius-matchmaking/
+  register-service-root-url: http://localhost:4290/prezius-register/
+  order-service-root-url: http://localhost:4200/prezius-order/
+  audit-service-root-url: http://localhost:4265/prezius-audit/
+
+# TLS enabled only for AWS
+jeap.web.tls.enabled: false

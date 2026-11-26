@@ -1,0 +1,12 @@
+<qd-page [config]="pageConfig$ | async">
+  <qd-section>
+    <app-file-uploader
+      data-test-id="e2e-file-uploader-protocol-document"
+      class="file-uploader"
+      [document]="protocolDocument"
+      [readonly]="true"
+      [deleteRoleFilter]="{ system: 'prezius', resource: 'report', operation: 'delete' }"
+      *qdIsAuthorized="{ system: 'prezius', resource: 'report', operation: 'read' }"
+    />
+  </qd-section>
+</qd-page>

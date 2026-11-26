@@ -1,0 +1,1 @@
+alter table file add column if not exists created_at timestamp not null default CURRENT_TIMESTAMP;

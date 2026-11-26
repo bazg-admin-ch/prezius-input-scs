@@ -1,0 +1,25 @@
+<qd-page [config]="pageConfig">
+  <qd-section>
+    <app-file-uploader
+      data-test-id="e2e-file-uploader-registration-document"
+      class="file-uploader"
+      [document]="registrationDocument"
+      [showClassificationToggle]="true"
+      [deleteRoleFilter]="{ system: 'prezius', resource: 'registration-document', operation: 'delete' }"
+      (fileCountChange)="onFileCountChange($event)"
+      *qdIsAuthorized="{ system: 'prezius', resource: 'registration-document', operation: 'read' }"
+    />
+  </qd-section>
+  @if (hasUploadedFiles()) {
+    <qd-section>
+      <button
+        qdButton
+        color="primary"
+        data-test-id="e2e-back-to-application-button"
+        (click)="navigateBack()"
+      >
+        {{ 'i18n.prezius.input.registration-input-list.backToApplication' | translate }}
+      </button>
+    </qd-section>
+  }
+</qd-page>

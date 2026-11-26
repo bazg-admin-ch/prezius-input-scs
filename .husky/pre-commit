@@ -1,0 +1,2 @@
+cd prezius-input-ui
+npx lint-staged

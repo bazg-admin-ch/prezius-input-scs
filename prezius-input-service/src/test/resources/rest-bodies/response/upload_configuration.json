@@ -1,0 +1,83 @@
+{
+  "applicationUrl": "http://localhost:4202/prezius-input",
+  "pamsEnvironment": "REF",
+  "authority": "http://localhost:8181",
+  "redirectUrl": "http://localhost:4202/prezius-input/redirect",
+  "clientId": "prezius-input-ui",
+  "mockPams": true,
+  "tokenAwarePatterns": ["/prezius-input/api/.*", "/prezius-input/ui-api/.*"],
+  "documentUploadConfigurations": {
+    "INVOICE": {
+      "allowedMimeTypes": ["application/pdf"],
+      "allowedFileExtensions": ["pdf"]
+    },
+    "ADDITIONAL_INVOICE_DOCUMENTS": {
+      "allowedMimeTypes": ["application/pdf", "image/vnd.dxf", "application/dxf", "application/x-dxf", "text/xml", "application/xml", "application/vnd.las", "image/jpeg", "image/jpg", "image/png", "image/tiff"],
+      "allowedFileExtensions": ["pdf", "dxf", "xml", "las", "jpg", "png", "tiff"]
+    },
+    "CERTIFICATE_REPORT": {
+      "allowedMimeTypes": ["application/pdf"],
+      "allowedFileExtensions": ["pdf"]
+    },
+    "COMPLAINT_PROTOCOL": {
+      "allowedMimeTypes": ["application/pdf"],
+      "allowedFileExtensions": ["pdf"]
+    },
+    "IMAGE": {
+      "allowedMimeTypes": ["image/png", "image/bmp", "image/jpeg", "image/jpg", "image/tiff"],
+      "allowedFileExtensions": ["png", "bmp", "jpg", "tiff"]
+    },
+    "MATERIAL_CERTIFICATE": {
+      "allowedMimeTypes": ["application/pdf"],
+      "allowedFileExtensions": ["pdf"]
+    },
+    "DRAWING": {
+      "allowedMimeTypes": ["application/pdf", "image/vnd.dxf", "application/dxf", "application/x-dxf", "text/xml", "application/xml"],
+      "allowedFileExtensions": ["pdf", "dxf", "xml"]
+    },
+    "ADDITIONAL_DOCUMENT": {
+      "allowedMimeTypes": ["application/pdf", "text/xml", "application/xml"],
+      "allowedFileExtensions": ["pdf", "xml"]
+    },
+    "TEST_REPORT": {
+      "allowedMimeTypes": ["application/pdf"],
+      "allowedFileExtensions": ["pdf"]
+    },
+    "ANALYSIS_PROTOCOL": {
+      "allowedMimeTypes": ["application/pdf"],
+      "allowedFileExtensions": ["pdf"]
+    },
+    "EXTRACT_OF_COMMERCIAL_REGISTER": {
+      "allowedMimeTypes": ["application/pdf", "image/vnd.dxf", "application/dxf", "application/x-dxf", "text/xml", "application/xml", "application/vnd.las", "image/jpeg", "image/jpg", "image/png", "image/tiff"],
+      "allowedFileExtensions": ["pdf", "dxf", "xml", "las", "jpg", "png", "tiff"]
+    },
+    "PHYSICAL_MARK_IMAGE": {
+      "allowedMimeTypes": ["application/pdf", "image/vnd.dxf", "application/dxf", "application/x-dxf", "text/xml", "application/xml", "application/vnd.las", "image/jpeg", "image/jpg", "image/png", "image/tiff"],
+      "allowedFileExtensions": ["pdf", "dxf", "xml", "las", "jpg", "png", "tiff"]
+    },
+    "MARK_IMAGE": {
+      "allowedMimeTypes": ["application/pdf", "image/vnd.dxf", "application/dxf", "application/x-dxf", "text/xml", "application/xml", "application/vnd.las", "image/jpeg", "image/jpg", "image/png", "image/tiff"],
+      "allowedFileExtensions": ["pdf", "dxf", "xml", "las", "jpg", "png", "tiff"]
+    },
+    "APPLICATION_FORM": {
+      "allowedMimeTypes": ["application/pdf", "image/vnd.dxf", "application/dxf", "application/x-dxf", "text/xml", "application/xml", "application/vnd.las", "image/jpeg", "image/jpg", "image/png", "image/tiff"],
+      "allowedFileExtensions": ["pdf", "dxf", "xml", "las", "jpg", "png", "tiff"]
+    },
+    "PROOFS_APPLICATION_FORM": {
+      "allowedMimeTypes": ["application/pdf", "image/vnd.dxf", "application/dxf", "application/x-dxf", "text/xml", "application/xml", "application/vnd.las", "image/jpeg", "image/jpg", "image/png", "image/tiff"],
+      "allowedFileExtensions": ["pdf", "dxf", "xml", "las", "jpg", "png", "tiff"]
+    },
+    "ADDITIONAL_REGISTRATION_DOCUMENTS": {
+      "allowedMimeTypes": ["application/pdf", "image/vnd.dxf", "application/dxf", "application/x-dxf", "text/xml", "application/xml", "application/vnd.las", "image/jpeg", "image/jpg", "image/png", "image/tiff"],
+      "allowedFileExtensions": ["pdf", "dxf", "xml", "las", "jpg", "png", "tiff"]
+    },
+    "AUDIT_PROOF": {
+      "allowedMimeTypes": ["application/pdf", "image/vnd.dxf", "application/dxf", "application/x-dxf", "text/xml", "application/xml", "application/vnd.las", "image/jpeg", "image/jpg", "image/png", "image/tiff"],
+      "allowedFileExtensions": ["pdf", "dxf", "xml", "las", "jpg", "png", "tiff"]
+    },
+    "AUDIT_REPORT": {
+      "allowedMimeTypes": ["application/pdf", "image/vnd.dxf", "application/dxf", "application/x-dxf", "text/xml", "application/xml", "application/vnd.las", "image/jpeg", "image/jpg", "image/png", "image/tiff"],
+      "allowedFileExtensions": ["pdf", "dxf", "xml", "las", "jpg", "png", "tiff"]
+    }
+  }
+}

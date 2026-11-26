@@ -1,0 +1,20 @@
+<qd-page [config]="pageConfig$ | async">
+  <qd-section>
+    <app-file-uploader
+      data-test-id="e2e-file-uploader-test-report-document"
+      class="file-uploader"
+      [document]="testReportDocument"
+      [deleteRoleFilter]="{ system: 'prezius', resource: 'report', operation: 'delete' }"
+      *qdIsAuthorized="{ system: 'prezius', resource: 'report', operation: 'read' }"
+    />
+  </qd-section>
+  <qd-section>
+    <app-file-uploader
+      data-test-id="e2e-file-uploader-additional-documents-document"
+      class="file-uploader"
+      [document]="additionalDocumentsDocument"
+      [deleteRoleFilter]="{ system: 'prezius', resource: 'document', operation: 'delete' }"
+      *qdIsAuthorized="{ system: 'prezius', resource: 'document', operation: 'read' }"
+    />
+  </qd-section>
+</qd-page>

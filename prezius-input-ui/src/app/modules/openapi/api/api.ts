@@ -1,0 +1,16 @@
+export * from './configuration.service';
+import { ConfigurationService } from './configuration.service';
+export * from './configuration.serviceInterface';
+export * from './documents.service';
+import { DocumentsService } from './documents.service';
+export * from './documents.serviceInterface';
+export * from './feature-flags.service';
+import { FeatureFlagsService } from './feature-flags.service';
+export * from './feature-flags.serviceInterface';
+export * from './files.service';
+import { FilesService } from './files.service';
+export * from './files.serviceInterface';
+export * from './service-url.service';
+import { ServiceURLService } from './service-url.service';
+export * from './service-url.serviceInterface';
+export const APIS = [ConfigurationService, DocumentsService, FeatureFlagsService, FilesService, ServiceURLService];

@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: prezius-input-scs
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      schema: ${spring.jpa.properties.hibernate.default_schema}
+      maximum-pool-size: 10
+      pool-name: hikari-cp-${spring.application.name}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        order_by.default_null_ordering: last
+        default_schema: data
+    show-sql: false
+    open-in-view: false
+  flyway:
+    enabled: true
+    schema: ${spring.jpa.properties.hibernate.default_schema}
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+server:
+  servlet:
+    context-path: /prezius-input
+
+frontend:
+  clientId: prezius-input-ui
+  redirectUrl: ${frontend.applicationUrl}/redirect
+  authority: ${jeap.security.oauth2.resourceserver.authorization-server.issuer}
+  tokenAwarePatterns:
+    - '${server.servlet.context-path}/api/.*'
+    - '${server.servlet.context-path}/ui-api/.*'
+
+adapter:
+  chartera-input:
+    client-id: "chartera-input-client"
+    api-url: "${adapter.chartera-input.base-url}/input"
+
+
+# TLS enabled only for AWS
+jeap.web.tls.enabled: false

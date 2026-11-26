@@ -1,0 +1,36 @@
+<qd-page [config]="pageConfig$ | async">
+  @if (formDownloadLink$ | async; as formDownloadLink) {
+    <qd-section data-test-id="e2e-application-form-download-section">
+      <p>{{ 'i18n.prezius.input.application-input-list.form-download.text' | translate }}</p>
+      <a [href]="formDownloadLink" target="_blank" rel="noopener" data-test-id="e2e-application-form-download-link">
+        {{ 'i18n.prezius.input.application-input-list.form-download.linkLabel' | translate }}
+      </a>
+    </qd-section>
+  }
+  @if (documentsWithObservables$ | async; as documentsWithObservables) {
+    @for (item of documentsWithObservables; track item.document.documentType) {
+      <qd-section>
+        <app-file-uploader
+          [attr.data-test-id]="'e2e-file-uploader-' + item.document.documentType.toLowerCase()"
+          class="file-uploader"
+          [document]="item.document$"
+          [deleteRoleFilter]="{ system: 'prezius', resource: 'application-document', operation: 'delete' }"
+          (fileCountChange)="onFileCountChange(item.document.documentType, $event)"
+          *qdIsAuthorized="{ system: 'prezius', resource: 'application-document', operation: 'read' }"
+        />
+      </qd-section>
+    }
+    @if (hasUploadedFiles()) {
+      <qd-section>
+        <button
+          qdButton
+          color="primary"
+          data-test-id="e2e-back-to-application-button"
+          (click)="navigateBackToApplication()"
+        >
+          {{ 'i18n.prezius.input.application-input-list.backToApplication' | translate }}
+        </button>
+      </qd-section>
+    }
+  }
+</qd-page>

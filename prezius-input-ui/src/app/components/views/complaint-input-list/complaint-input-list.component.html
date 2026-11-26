@@ -1,0 +1,11 @@
+<qd-page [config]="pageConfig$ | async">
+  <qd-section>
+    <app-file-uploader
+      data-test-id="e2e-file-uploader-complaint-document"
+      class="file-uploader"
+      [document]="complaintDocument"
+      [deleteRoleFilter]="{ system: 'prezius', resource: 'complaint', operation: 'delete' }"
+      *qdIsAuthorized="{ system: 'prezius', resource: 'complaint', operation: 'read' }"
+    />
+  </qd-section>
+</qd-page>

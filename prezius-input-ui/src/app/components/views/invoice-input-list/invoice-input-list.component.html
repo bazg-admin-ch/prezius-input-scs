@@ -1,0 +1,13 @@
+<qd-page [config]="pageConfig">
+  @for (document of documents$ | async; track document.documentType) {
+    <qd-section *qdIsAuthorized="{ system: 'prezius', resource: 'invoice', operation: 'read' }">
+      <app-file-uploader
+        [attr.data-test-id]="'e2e-file-uploader-' + document.documentType"
+        class="file-uploader"
+        [document]="documentAsObservable(document)"
+        [readonly]="readonly$ | async"
+        [deleteRoleFilter]="{ system: 'prezius', resource: 'invoice', operation: 'delete' }"
+      />
+    </qd-section>
+  }
+</qd-page>

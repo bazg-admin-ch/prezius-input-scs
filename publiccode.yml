@@ -1,0 +1,41 @@
+publiccodeYmlVersion: 0.4.0
+name: prezius-input-scs
+url: https://github.com/bazg-admin-ch/prezius-input-scs
+softwareVersion: "0.3.0"
+platforms:
+  - web
+categories:
+  - document-management
+developmentStatus: development
+softwareType: standalone/web
+description:
+  en:
+    shortDescription: Document upload and retrieval for precious-metal control workflows in Prezius.
+    longDescription: >-
+      Prezius Input provides document intake for the Swiss Federal Office for Customs and
+      Border Security's precious-metal control processes. Users upload, retrieve and delete
+      files associated with a business process and document type. The service makes related
+      documents available through a web interface and REST API and publishes file events
+      for other Prezius services to process. Storage and authentication are supplied by the
+      surrounding application environment.
+    features:
+      - Upload and download files associated with business processes
+      - Retrieve documents by correlation identifier and document type
+      - Delete files and notify connected services of file changes
+legal:
+  license: Apache-2.0
+  mainCopyrightOwner: Bundesamt für Zoll und Grenzsicherheit BAZG
+  repoOwner: Bundesamt für Zoll und Grenzsicherheit BAZG
+maintenance:
+  type: internal
+  contacts:
+    - name: ALVA
+      email: alva@bazg.admin.ch
+localisation:
+  localisationReady: true
+  availableLanguages:
+    - de
+    - fr
+    - it
+    - en
+releaseDate: "2026-11-24"

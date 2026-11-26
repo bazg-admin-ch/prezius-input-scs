@@ -1,0 +1,164 @@
+{
+  "i18n.application.title": "Prezius",
+  "i18n.application.organization.name": "Federal Office of Information Technology, Systems and Telecommunication",
+  "i18n.application.processHeader.submit": "Transmit order",
+  "i18n.navigation.preziusInfo": "Prezius Info",
+  "i18n.navigation.application": "Applications",
+  "i18n.navigation.matchmaking": "Matchmaking",
+  "i18n.navigation.invoices": "Invoices",
+  "i18n.navigation.reporting": "Reporting",
+  "i18n.navigation.orders": "Orders",
+  "i18n.navigation.protocols": "Protocols",
+  "i18n.navigation.audit": "Audit",
+  "ERROR": {
+    "TRANSPORT_COCKPIT_PERSISTENCE_ERROR": "An error has occurred in the database",
+    "TRANSPORT_COCKPIT_VALIDATION_ERROR": "Invalid data entry",
+    "ACCESS_FORBIDDEN": "You do not have the permissions for this action"
+  },
+  "i18n.forbidden": {
+    "noAccess": "No access",
+    "infos": "Informations about the registration:",
+    "link": "https://www.bazg.admin.ch/bazg/de/home/services/services-firmen/edelmetallkontrolle/prezius.html"
+  },
+  "i18n.prezius.input": {
+    "inputs": {
+      "title": "Inputs"
+    },
+    "position-input-list": {
+      "title": "Documents for position {{positionNumber}}"
+    },
+    "document-type": {
+      "MATERIAL_CERTIFICATE": {
+        "title": "Material certificates"
+      },
+      "DRAWING": {
+        "title": "Plans and technical drawings"
+      },
+      "ADDITIONAL_DOCUMENT": {
+        "title": "Further documents"
+      },
+      "COMPLAINT_PROTOCOL": {
+        "title": "Complaint's protocol"
+      },
+      "INVOICE": {
+        "title": "Invoice"
+      },
+      "ADDITIONAL_INVOICE_DOCUMENTS": {
+        "title": "Additional invoice documents"
+      },
+      "TEST_REPORT": {
+        "title": "Analysis report"
+      },
+      "ANALYSIS_PROTOCOL": {
+        "title": "Analysis protocol"
+      },
+      "APPLICATION_FORM": {
+        "title": "Application form"
+      },
+      "PROOFS_APPLICATION_FORM": {
+        "title": "Proofs for application form"
+      },
+      "EXTRACT_OF_COMMERCIAL_REGISTER": {
+        "title": "Extract from the commercial register"
+      },
+      "MARK_IMAGE": {
+        "title": "Responsibility mark"
+      },
+      "PHYSICAL_MARK_IMAGE": {
+        "title": "Physical mark image"
+      },
+      "ADDITIONAL_REGISTRATION_DOCUMENTS": {
+        "title": "Additional registration documents"
+      },
+      "AUDIT_PROOF": {
+        "title": "Audit supporting documents"
+      },
+      "AUDIT_REPORT": {
+        "title": "Report"
+      }
+    },
+    "complaint-input-list": {
+      "title": "Complaints's documents for position {{positionNumber}}"
+    },
+    "analysis-series-input-list": {
+      "title": "Documents for analysis series {{positionNumber}}"
+    },
+    "invoice-input-list": {
+      "title": "Invoicing's documents"
+    },
+    "registration-input-list": {
+      "title": "Registration documents",
+      "backToApplication": "Back to application"
+    },
+    "notifications": {
+      "file-upload-failed": "File could not be uploaded",
+      "delete-not-allowed": "You do not have the required permission to delete this file"
+    },
+    "allowed": {
+      "fileTypes": "Allowed file formats: {{allowedFileTypes}}"
+    },
+    "invalid": {
+      "fileType": "This file type is not supported. Please upload a file in one of the following formats: {{allowedFileTypes}}",
+      "fileName": "The file name is invalid. It must not contain accented letters or any of the following special characters: \";\", \":\", \"<\", \">\", \"/\", \"\\\", \".\", \"*\", \"%\", \"$\""
+    },
+    "application-input-list": {
+      "title": "Documents",
+      "form-download": {
+        "text": "Please download the application form, fill it in and upload it here again. All supporting documents required by the form can also be uploaded here.",
+        "linkLabel": "Download application form"
+      },
+      "backToApplication": "Back to application",
+      "businessId": "Application number",
+      "typeLabel": "Type",
+      "types": {
+        "RESPONSIBILITY_MARK": "Responsibility mark",
+        "MELTERS_MARK": "Melter's mark",
+        "INDIVIDUAL_MELTERS_MARK": "Individual melter's mark",
+        "ASSAYERS_MARK": "Assayer's mark",
+        "ASSAYER_LICENCE": "Assayer licence",
+        "INDIVIDUAL_MELTERS_LICENCE": "Individual melter's licence",
+        "MELTERS_LICENCE": "Melter's licence",
+        "PURCHASE_LICENCE": "Purchase licence",
+        "PURCHASE_REGISTRATION": "Purchase registration",
+        "ADDITIONAL_LICENCE_FOR_TRADING_IN_BANKING": "Additional licence for trading in banking",
+        "COLLECTIVE_RESPONSIBILITY_MARK": "Collective responsibility mark"
+      }
+    },
+    "registrationDetailType": {
+      "RESPONSIBILITY_MARK": "Responsibility mark",
+      "MELTERS_MARK": "Melter's mark",
+      "ASSAYERS_MARK": "Assayer's mark",
+      "INDIVIDUAL_MELTERS_MARK": "Mark",
+      "COLLECTIVE_RESPONSIBILITY_MARK": "Collective responsibility mark"
+    },
+    "classification": {
+      "label": "Classification",
+      "intern": "Internal",
+      "extern": "External"
+    },
+    "audit-input-list": {
+      "title": "Audit documents",
+      "explanation": {
+        "greeting": "Good day",
+        "introduction": "The Central Office requires supporting documents to carry out the audit. You will find the necessary information about the required documents in the form.",
+        "nextSteps": {
+          "title": "Next steps:",
+          "downloadForm": "Please download the form first.",
+          "collectDocuments": "Then gather all the necessary documents.",
+          "fileNameHint": "Note: Please use the information in the form above when naming the files.",
+          "uploadDocuments": "Please upload all supporting documents on this page.",
+          "returnToMainPage": "Then return to the main page to submit the documents to the Central Office for review."
+        }
+      },
+      "form-download": {
+        "text": "Download form:",
+        "linkLabel": {
+          "GWG": "AMLA Key figures",
+          "EMKG": "Questionnaire Inspection PMCA"
+        }
+      },
+      "backToAuditCase": "Back to main page"
+    }
+  },
+  "i18n.application.version": "Version"
+}

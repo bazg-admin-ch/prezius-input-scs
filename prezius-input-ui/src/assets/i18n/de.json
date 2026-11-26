@@ -1,0 +1,164 @@
+{
+  "i18n.application.title": "Prezius",
+  "i18n.application.organization.name": "Bundesamt für Informatik und Telekommunikation",
+  "i18n.application.processHeader.submit": "Auftrag übermitteln",
+  "i18n.application.version": "Version",
+  "i18n.navigation.preziusInfo": "Prezius Info",
+  "i18n.navigation.application": "Gesuche",
+  "i18n.navigation.matchmaking": "Matchmaking",
+  "i18n.navigation.invoices": "Rechnungen",
+  "i18n.navigation.reporting": "Reporting",
+  "i18n.navigation.orders": "Aufträge",
+  "i18n.navigation.protocols": "Protokolle",
+  "i18n.navigation.audit": "Audit",
+  "ERROR": {
+    "TRANSPORT_COCKPIT_PERSISTENCE_ERROR": "In der Datenbank ist ein Fehler aufgetreten",
+    "TRANSPORT_COCKPIT_VALIDATION_ERROR": "Ungültige Eingabe",
+    "ACCESS_FORBIDDEN": "Sie haben keine Berechtigung für diese Aktion"
+  },
+  "i18n.forbidden": {
+    "noAccess": "Kein Zugriff",
+    "infos": "Informationen zur Registrierung:",
+    "link": "https://www.bazg.admin.ch/bazg/de/home/services/services-firmen/edelmetallkontrolle/prezius.html"
+  },
+  "i18n.prezius.input": {
+    "inputs": {
+      "title": "Inputs"
+    },
+    "position-input-list": {
+      "title": "Dokumente für Position {{positionNumber}}"
+    },
+    "complaint-input-list": {
+      "title": "Beanstandungsdokumente für Position {{positionNumber}}"
+    },
+    "analysis-series-input-list": {
+      "title": "Dokumente für Analysenserie {{positionNumber}}"
+    },
+    "invoice-input-list": {
+      "title": "Dokumente für Rechnung"
+    },
+    "registration-input-list": {
+      "title": "Registrierungsdokumente",
+      "backToApplication": "Zurück zum Gesuch"
+    },
+    "document-type": {
+      "MATERIAL_CERTIFICATE": {
+        "title": "Materialzertifikate"
+      },
+      "DRAWING": {
+        "title": "Pläne und technische Zeichnungen"
+      },
+      "ADDITIONAL_DOCUMENT": {
+        "title": "Zusatzdokumentation"
+      },
+      "COMPLAINT_PROTOCOL": {
+        "title": "Beanstandungsprotokolle"
+      },
+      "INVOICE": {
+        "title": "Rechnung"
+      },
+      "ADDITIONAL_INVOICE_DOCUMENTS": {
+        "title": "Zusätzliche Rechnungsunterlagen"
+      },
+      "TEST_REPORT": {
+        "title": "Prüfbericht"
+      },
+      "ANALYSIS_PROTOCOL": {
+        "title": "Analyseprotokoll"
+      },
+      "APPLICATION_FORM": {
+        "title": "Gesuchformular hochladen"
+      },
+      "PROOFS_APPLICATION_FORM": {
+        "title": "Nachweise"
+      },
+      "EXTRACT_OF_COMMERCIAL_REGISTER": {
+        "title": "Handelsregisterauszug"
+      },
+      "MARK_IMAGE": {
+        "title": "Verantwortlichkeitsmarke"
+      },
+      "PHYSICAL_MARK_IMAGE": {
+        "title": "Physisches Markenbild"
+      },
+      "ADDITIONAL_REGISTRATION_DOCUMENTS": {
+        "title": "Zusätzliche Registrierungsdokumente"
+      },
+      "AUDIT_PROOF": {
+        "title": "Nachweisdokumente Audit"
+      },
+      "AUDIT_REPORT": {
+        "title": "Bericht"
+      }
+    },
+    "notifications": {
+      "file-upload-failed": "Datei konnte nicht hochgeladen werden",
+      "delete-not-allowed": "Sie verfügen nicht über die erforderliche Berechtigung, diese Datei zu löschen"
+    },
+    "allowed": {
+      "fileTypes": "Erlaubte Dateiformate: {{allowedFileTypes}}"
+    },
+    "invalid": {
+      "fileType": "Dieser Dateityp wird nicht unterstützt. Bitte laden Sie eine Datei in einem der folgenden Formate hoch: {{allowedFileTypes}}",
+      "fileName": "Der Dateiname ist ungültig. Er darf keine Buchstaben mit Akzenten oder die folgenden Sonderzeichen enthalten: \";\", \":\", \"<\", \">\", \"/\", \"\\\", \".\", \"*\", \"%\", \"$\""
+    },
+    "application-input-list": {
+      "title": "Dokumente",
+      "form-download": {
+        "text": "Bitte laden Sie das Gesuchsformular herunter, füllen Sie es aus und stellen Sie es anschliessend hier erneut zur Verfügung. Alle im Formular geforderten Beilagen können ebenfalls hier hochgeladen werden.",
+        "linkLabel": "Gesuchsformular herunterladen"
+      },
+      "backToApplication": "Zurück zum Gesuch",
+      "businessId": "Gesuchsnummer",
+      "typeLabel": "Typ",
+      "types": {
+        "RESPONSIBILITY_MARK": "Verantwortlichkeitsmarke",
+        "MELTERS_MARK": "Schmelzerzeichen",
+        "INDIVIDUAL_MELTERS_MARK": "Individuelles Schmelzerzeichen",
+        "ASSAYERS_MARK": "Prüferzeichen",
+        "ASSAYER_LICENCE": "Berufsausübungsbewilligung als Handelsprüfer",
+        "INDIVIDUAL_MELTERS_LICENCE": "Individuelle Schmelzbewilligung",
+        "MELTERS_LICENCE": "Schmelzbewilligung",
+        "PURCHASE_LICENCE": "Ankaufsbewilligung",
+        "PURCHASE_REGISTRATION": "Ankaufsregistrierung",
+        "ADDITIONAL_LICENCE_FOR_TRADING_IN_BANKING": "Zusätzliche Bewilligung für Handel mit Bankedelmetallen",
+        "COLLECTIVE_RESPONSIBILITY_MARK": "Kollektivverantwortlichkeitsmarke"
+      }
+    },
+    "registrationDetailType": {
+      "RESPONSIBILITY_MARK": "Verantwortlichkeitsmarke",
+      "MELTERS_MARK": "Schmelzerzeichen",
+      "ASSAYERS_MARK": "Prüferzeichen",
+      "INDIVIDUAL_MELTERS_MARK": "Zeichen",
+      "COLLECTIVE_RESPONSIBILITY_MARK": "Kollektivverantwortlichkeitsmarke"
+    },
+    "classification": {
+      "label": "Klassifizierung",
+      "intern": "Intern",
+      "extern": "Extern"
+    },
+    "audit-input-list": {
+      "title": "Audit-Dokumente",
+      "explanation": {
+        "greeting": "Guten Tag",
+        "introduction": "Für die Durchführung des Audits benötigt das Zentralamt Nachweise. Die notwendigen Informationen zu den benötigten Unterlagen finden Sie im Formular.",
+        "nextSteps": {
+          "title": "Weiteres Vorgehen:",
+          "downloadForm": "Bitte laden Sie zunächst das Formular herunter.",
+          "collectDocuments": "Stellen Sie dann bitte alle notwendigen Unterlagen zusammen.",
+          "fileNameHint": "Hinweis: Bitte orientieren Sie sich für die Benennung der Dateinamen an den Angaben aus dem obigen Formular.",
+          "uploadDocuments": "Laden Sie bitte alle Nachweise auf dieser Seite hoch.",
+          "returnToMainPage": "Kehren Sie anschliessend bitte zurück zur Hauptseite, um die Dokumente zur Prüfung an das Zentralamt zu übermitteln."
+        }
+      },
+      "form-download": {
+        "text": "Formular herunterladen:",
+        "linkLabel": {
+          "GWG": "GwG Kennzahlen",
+          "EMKG": "Fragebogen Inspektion EMKG"
+        }
+      },
+      "backToAuditCase": "Zurück zur Hauptseite"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+<qd-page [config]="pageConfig$ | async">
+  <qd-section>
+    <app-file-uploader
+      data-test-id="e2e-file-uploader-certificate-document"
+      class="file-uploader"
+      [document]="certificateDocument"
+      [deleteRoleFilter]="{ system: 'prezius', resource: 'certificate', operation: 'delete' }"
+      *qdIsAuthorized="{ system: 'prezius', resource: 'certificate', operation: 'read' }"
+    />
+  </qd-section>
+  <qd-section>
+    <app-file-uploader
+      data-test-id="e2e-file-uploader-drawing-document"
+      class="file-uploader"
+      [document]="drawingDocument"
+      [deleteRoleFilter]="{ system: 'prezius', resource: 'drawing', operation: 'delete' }"
+      *qdIsAuthorized="{ system: 'prezius', resource: 'drawing', operation: 'read' }"
+    />
+  </qd-section>
+  <qd-section>
+    <app-file-uploader
+      data-test-id="e2e-file-uploader-additional-documents-document"
+      class="file-uploader"
+      [document]="additionalDocumentsDocument"
+      [deleteRoleFilter]="{ system: 'prezius', resource: 'document', operation: 'delete' }"
+      *qdIsAuthorized="{ system: 'prezius', resource: 'document', operation: 'read' }"
+    />
+  </qd-section>
+</qd-page>

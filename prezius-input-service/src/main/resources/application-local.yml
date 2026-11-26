@@ -1,0 +1,82 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:6032/prezius-input-service-db-local
+    username: prezius
+    password: secret
+  flyway:
+    locations: classpath:db/migration/common
+  security:
+    oauth2:
+      client:
+        registration:
+          prezius-input-scs:
+            client-id: "prezius-client"
+            client-secret: "secret"
+            authorization-grant-type: "client_credentials"
+            provider: "default-provider"
+        provider:
+          default-provider:
+            issuer-uri: "${jeap.security.oauth2.resourceserver.authorization-server.issuer}"
+server:
+  port: 8086
+
+frontend:
+  applicationUrl: http://localhost:4205${server.servlet.context-path}
+  mockPams: true
+  pamsEnvironment: REF
+
+jeap:
+  reaction:
+    observer:
+      enabled: false
+  messaging:
+    kafka:
+      systemName: PREZIUS
+      serviceName: ${spring.application.name}
+      errorTopicName: prezius-messageprocessing-failed
+      bootstrapServers: "http://localhost:9092"
+      schemaRegistryUrl: "http://localhost:7781"
+      username: user
+      password: user-secret
+      securityProtocol: SASL_PLAINTEXT
+      set-compatibility-mode-none: true
+  security:
+    oauth2:
+      resourceserver:
+        authorization-server:
+          issuer: "http://localhost:8181"
+          jwk-set-uri: "${jeap.security.oauth2.resourceserver.authorization-server.issuer}/.well-known/jwks.json"
+        system-name: "prezius"
+  swagger:
+    status: open
+  monitor:
+    actuator:
+      user: actuator
+      password: "{noop}secret"
+    prometheus:
+      user: prometheus
+      password: "{noop}secret"
+  s3:
+    client:
+      endpoint-url: 'localhost:4566'
+      access-key: 'whatever'  # This prop is not used in the localStack context but has to be set
+      secret-key: 'whatever'  # This prop is not used in the localStack context but has to be set
+      tls: false
+      region: us-east-1
+
+adapter:
+  chartera-input:
+    base-url: "http://localhost:8888"
+  s3:
+    analysis-files:
+      bucket-name: prezius
+
+prezius-urls:
+  billing-service-root-url: http://localhost:4203/prezius-billing/
+  analysis-service-root-url: http://localhost:4269/prezius-analysis/
+  reporting-service-root-url: http://localhost:4206/prezius-reporting/
+  application-service-root-url: http://localhost:4297/prezius-application/
+  matchmaking-service-root-url: http://localhost:4221/prezius-matchmaking/
+  register-service-root-url: http://localhost:4290/prezius-register/
+  order-service-root-url: http://localhost:4200/prezius-order/
+  audit-service-root-url: http://localhost:4265/prezius-audit/

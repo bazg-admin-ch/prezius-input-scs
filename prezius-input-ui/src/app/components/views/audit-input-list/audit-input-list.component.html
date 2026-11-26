@@ -1,0 +1,50 @@
+<qd-page [config]="pageConfig">
+  @if (!isControlOffice()) {
+    <qd-section data-test-id="e2e-audit-explanation-section">
+      <p>{{ 'i18n.prezius.input.audit-input-list.explanation.greeting' | translate }}</p>
+      <p>{{ 'i18n.prezius.input.audit-input-list.explanation.introduction' | translate }}</p>
+      @if (formDownloadLink() && formDownloadLabelKey) {
+        <p data-test-id="e2e-audit-form-download">
+          {{ 'i18n.prezius.input.audit-input-list.form-download.text' | translate }}
+          <a [href]="formDownloadLink()" target="_blank" rel="noopener" data-test-id="e2e-audit-form-download-link">
+            {{ formDownloadLabelKey | translate }}
+          </a>
+        </p>
+      }
+      <p>{{ 'i18n.prezius.input.audit-input-list.explanation.nextSteps.title' | translate }}</p>
+      <ul>
+        <li>{{ 'i18n.prezius.input.audit-input-list.explanation.nextSteps.downloadForm' | translate }}</li>
+        <li>{{ 'i18n.prezius.input.audit-input-list.explanation.nextSteps.collectDocuments' | translate }}</li>
+        <li>{{ 'i18n.prezius.input.audit-input-list.explanation.nextSteps.fileNameHint' | translate }}</li>
+        <li>{{ 'i18n.prezius.input.audit-input-list.explanation.nextSteps.uploadDocuments' | translate }}</li>
+        <li>{{ 'i18n.prezius.input.audit-input-list.explanation.nextSteps.returnToMainPage' | translate }}</li>
+      </ul>
+    </qd-section>
+  }
+  @if (documentsWithObservables$ | async; as documentsWithObservables) {
+    @for (item of documentsWithObservables; track item.document.documentType) {
+      <qd-section>
+        <app-file-uploader
+          [attr.data-test-id]="'e2e-file-uploader-' + item.document.documentType.toLowerCase().replace('_', '-')"
+          class="file-uploader"
+          [document]="item.document$"
+          [showClassificationToggle]="showClassificationToggle(item.document)"
+          [deleteRoleFilter]="{ system: 'prezius', resource: resourceOf(item.document), operation: 'delete' }"
+          (fileCountChange)="onFileCountChange(item.document.documentType, $event)"
+          *qdIsAuthorized="{ system: 'prezius', resource: resourceOf(item.document), operation: 'read' }"
+        />
+      </qd-section>
+    }
+  }
+  <div qdPageFooter>
+    <button
+      qdButton
+      color="primary"
+      data-test-id="e2e-back-to-audit-case-button"
+      [disabled]="!hasUploadedFiles()"
+      (click)="navigateBackToAuditCase()"
+    >
+      {{ 'i18n.prezius.input.audit-input-list.backToAuditCase' | translate }}
+    </button>
+  </div>
+</qd-page>
