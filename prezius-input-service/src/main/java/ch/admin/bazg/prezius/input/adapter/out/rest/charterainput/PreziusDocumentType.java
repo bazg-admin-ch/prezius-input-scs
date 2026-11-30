@@ -55,7 +55,7 @@ public enum PreziusDocumentType {
             PreziusDocumentConstants.DEFAULT_MAX_DOC_FILE_SIZE_IN_MB,
             PreziusDocumentConstants.DEFAULT_RETENTION_TIME_DOC_IN_DAYS,
             PreziusDocumentConstants.DEFAULT_RETENTION_TIME_META_IN_YEARS,
-            "PREZIUS_ANPBB"),
+            "PREZIUS_ANPBK"),
     MBGDB("applicationdocument", List.of("PDF", "DXF", "XML", "LAS", "JPG", "PNG", "TIFF"),
             PreziusDocumentConstants.DEFAULT_MAX_DOC_FILE_SIZE_IN_MB,
             PreziusDocumentConstants.DEFAULT_RETENTION_TIME_DOC_IN_DAYS,
