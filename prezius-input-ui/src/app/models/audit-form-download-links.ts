@@ -6,7 +6,7 @@ export const AUDIT_FORM_DOWNLOAD_LINKS: Readonly<Record<LegalBasis, Readonly<Rec
   [LegalBasis.EMKG]: {
     de: 'https://www.bazg.admin.ch/dam/de/sd-web/wg3e7rh3q0EW/inspektion_schmelzer_handelspruefer.docx',
     fr: 'https://www.bazg.admin.ch/dam/fr/sd-web/wg3e7rh3q0EW/inspection_fondeur_essayeur.docx',
-    it: 'https://www.bazg.admin.ch/dam/it/sd-web/wg3e7rh3q0EW/audit_commercio_metalli_bancari.docx',
+    it: 'https://www.bazg.admin.ch/dam/it/sd-web/wg3e7rh3q0EW/ispezione_fonditore_saggiatore.docx',
     en: 'https://www.bazg.admin.ch/dam/de/sd-web/nYf6c-E-JcFG/inspection_melter_assayer.docx'
   },
   [LegalBasis.GWG]: {

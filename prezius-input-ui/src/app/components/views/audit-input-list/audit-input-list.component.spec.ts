@@ -147,6 +147,22 @@ describe('AuditInputListComponent', (): void => {
       expect(link.href).toBe(AUDIT_FORM_DOWNLOAD_LINKS[LegalBasis.EMKG]['fr']);
     });
 
+    it.each<[LegalBasis, string]>([
+      [LegalBasis.EMKG, 'https://www.bazg.admin.ch/dam/it/sd-web/wg3e7rh3q0EW/ispezione_fonditore_saggiatore.docx'],
+      [LegalBasis.GWG, 'https://www.bazg.admin.ch/dam/it/sd-web/BQjhmBTp6GyD/audit_commercio_metalli_bancari.docx']
+    ])(
+      'should show the Italian questionnaire for %s audits',
+      async (legalBasis: LegalBasis, expectedUrl: string): Promise<void> => {
+        await createComponent(legalBasis, false);
+
+        TestBed.inject(TranslateService).use('it');
+        fixture.detectChanges();
+
+        const link: HTMLAnchorElement = byTestId('e2e-audit-form-download-link').nativeElement;
+        expect(link.href).toBe(expectedUrl);
+      }
+    );
+
     it('should not show a form download link when the legal basis is unknown', async (): Promise<void> => {
       await createComponent('UNKNOWN', false);
 
